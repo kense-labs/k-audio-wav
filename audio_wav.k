@@ -1,7 +1,7 @@
 namespace audio_wav;
 
 import std;
-import .internal.core;
+import .internal.audio_wav_core;
 
 struct WaveInfo {
     ok:              bool = false,
@@ -21,21 +21,21 @@ fn wav_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_wav_fixture(channels: i64, sample_rate: i64, bits: i64, frames: i64, trunc: bool) -> u8[>..] {
-    return core::build_wav(channels, sample_rate, bits, frames, trunc);
+    return audio_wav_core::build_wav(channels, sample_rate, bits, frames, trunc);
 }
 
 fn decode_wave(data: const u8[:]) -> WaveInfo {
     if data.len < 44 || data[0] != 82 || data[1] != 73 || data[2] != 70 || data[3] != 70 || data[8] != 87 || data[9] != 65 || data[10] != 86 || data[11] != 69 {
         return WaveInfo { ok: false, rc: 1, .. };
     }
-    let fmt = core::u16_le(data, 20);
-    let ch = core::u16_le(data, 22);
-    let sr = core::u32_le(data, 24);
-    let bits = core::u16_le(data, 34);
+    let fmt = audio_wav_core::u16_le(data, 20);
+    let ch = audio_wav_core::u16_le(data, 22);
+    let sr = audio_wav_core::u32_le(data, 24);
+    let bits = audio_wav_core::u16_le(data, 34);
     if (fmt != 1 && fmt != 3) || ch <= 0 || ch > 8 || sr <= 0 || (bits != 8 && bits != 16 && bits != 24 && bits != 32) {
         return WaveInfo { ok: false, rc: 2, .. };
     }
-    let data_sz = core::u32_le(data, 40);
+    let data_sz = audio_wav_core::u32_le(data, 40);
     let frame_bytes = ch * (bits / 8);
     if 44 + data_sz > data.len {
         return WaveInfo { ok: false, rc: 3, .. };

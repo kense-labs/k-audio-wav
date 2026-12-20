@@ -1,6 +1,6 @@
 # k-audio-wav
 
-K1542 · 波形文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1542 · 波形文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K RIFF/WAVE 波形文件解析器，校验 RIFF/WAVE/fmt /data 块头、声道与位宽，防截断越界并计算精确帧数。
 
@@ -11,7 +11,7 @@ K1542 · 波形文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import audio_wav;`：
 
 ```sh
-k add kense-labs/k-audio-wav --version "^0.1.0"
+k add kense-labs/k-audio-wav --version "^0.1.1"
 k lock
 k audit
 ```

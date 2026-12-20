@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K RIFF/WAVE 波形文件解析器，校验 RIFF/WAVE/fmt /data 块头、声道与位宽，防截断越界并计算精确帧数。",
+  "domain": "声道(0/1/2)、位深(8/12/16)与数据块截断共 24 组 WAV 验证。",
+  "mutant": [
+    "    if 44 + data_sz > data.len {",
+    "    if 44 + data_sz > data.len + 32 {"
+  ]
+}

@@ -12,7 +12,7 @@ struct WaveInfo {
     frame_count:     i64  = 0,
 }
 
-fn wav_diagnostic(rc: i64) -> const u8[:] {
+inline fn wav_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_riff_wave_header"; }
     if rc == 2 { return "unsupported_pcm_format"; }
@@ -20,11 +20,11 @@ fn wav_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_wav_fixture(channels: i64, sample_rate: i64, bits: i64, frames: i64, trunc: bool) -> u8[>..] {
+inline fn build_wav_fixture(channels: i64, sample_rate: i64, bits: i64, frames: i64, trunc: bool) -> u8[>..] {
     return audio_wav_core::build_wav(channels, sample_rate, bits, frames, trunc);
 }
 
-fn decode_wave(data: const u8[:]) -> WaveInfo {
+inline fn decode_wave(data: const u8[:]) -> WaveInfo {
     if data.len < 44 || data[0] != 82 || data[1] != 73 || data[2] != 70 || data[3] != 70 || data[8] != 87 || data[9] != 65 || data[10] != 86 || data[11] != 69 {
         return WaveInfo { ok: false, rc: 1, .. };
     }
